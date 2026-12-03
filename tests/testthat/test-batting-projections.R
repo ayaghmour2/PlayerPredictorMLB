@@ -257,7 +257,7 @@ test_that("predict_slg returns numeric value", {
 ## Make Sure wOBA is Numeric
 test_that("predict_woba returns numeric value", {
 
-  result <- predict_slg(
+  result <- predict_woba(
     age = 26,
     xba = .250,
     xslg = .450,
