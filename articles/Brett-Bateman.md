@@ -1,10 +1,5 @@
 # Brett-Bateman
 
-``` r
-
-library(PlayerPredictorMLB)
-```
-
 ## Introduction
 
 For this vignette, we will walk through a real use case that this
@@ -149,7 +144,7 @@ weight to the corresponding xStat.
 
 ``` r
 
-bateman_avg <-predict_avg(
+bateman_avg <- predict_avg(
  age = 24,
  xba = 0.268,
  xslg = 0.338,
@@ -163,7 +158,7 @@ bateman_avg <-predict_avg(
  hardhit_pct = 19.8
 )
 
-bateman_slg <-predict_slg(
+bateman_slg <- predict_slg(
  age = 24,
  xba = 0.268,
  xslg = 0.338,
@@ -177,7 +172,7 @@ bateman_slg <-predict_slg(
  hardhit_pct = 19.8
 )
 
-bateman_woba <-predict_woba(
+bateman_woba <- predict_woba(
  age = 24,
  xba = 0.268,
  xslg = 0.338,
@@ -191,7 +186,7 @@ bateman_woba <-predict_woba(
  hardhit_pct = 19.8
 )
 
-bateman_stats <-data.frame(
+bateman_stats <- data.frame(
   AVG = bateman_avg,
   SLG = bateman_slg,
   wOBA = bateman_woba

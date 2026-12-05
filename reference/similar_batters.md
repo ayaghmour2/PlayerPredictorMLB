@@ -16,7 +16,7 @@ similar_batters(
   xslg,
   xwoba,
   n = 5,
-  data = Batting
+  data = NULL
 )
 ```
 

@@ -21,7 +21,7 @@ similar_pitchers(
   is_starter,
   is_reliever,
   n = 5,
-  data = Pitching
+  data = NULL
 )
 ```
 
@@ -78,6 +78,7 @@ A data frame containing the most similar pitcher seasons.
 ## Examples
 
 ``` r
+
 ## Traditional Starter Example
 starter_results <- similar_pitchers(
   lob_pct = 81,

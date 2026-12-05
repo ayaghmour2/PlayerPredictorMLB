@@ -62,8 +62,6 @@
 
     
     
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ayaghmour2.github.io/PlayerPredictorMLB/">PlayerPredictorMLB</a></span><span class="op">)</span></span></code></pre></div>
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
@@ -94,7 +92,7 @@ him.</p>
 FanGraphs. You need his BB%, K%, HR/FB rate, Barrel%, HardHit%, xBA,
 xSLG, and xwoBA. The last piece is the number of similar player-seasons
 you want to see.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">similar_bateman</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/similar_batters.html">similar_batters</a></span><span class="op">(</span></span>
 <span>bb_pct <span class="op">=</span> <span class="fl">9.9</span>,</span>
 <span>k_pct <span class="op">=</span> <span class="fl">19.3</span>,</span>
@@ -135,7 +133,7 @@ us a nice range of potential outcomes for Bateman.</p>
 <p>The next step is to get an approximate value of what Brett Bateman’s
 performance would be worth. We can start with his two-month debut, as
 Bateman was worth 1.9 fWAR.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">bateman_war</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/WAR_dollar_value_calculator.html">WAR_dollar_value_calculator</a></span><span class="op">(</span>war <span class="op">=</span> <span class="fl">1.9</span>, seasons <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Estimated Annual Value: $14,650,000</span></span>
 <span></span>
@@ -145,7 +143,7 @@ Bateman was worth 1.9 fWAR.</p>
 was worth far more than his minimum value salary. It’s unreasonable to
 expect a center fielder to play a full 162 games, but 150 games is more
 realistic. At his 41 game pace, that would equate to an even 7 WAR.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">bateman_150_war</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/WAR_dollar_value_calculator.html">WAR_dollar_value_calculator</a></span><span class="op">(</span>war <span class="op">=</span> <span class="fl">7</span>, seasons <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Estimated Annual Value: $80,500,000</span></span>
 <span></span>
@@ -162,7 +160,7 @@ lowest WAR, Charlie Blackmon’s 0.1 in 2024, the highest WAR, Ha-Seong
 Kim’s 4.2 in 2023, and the total WAR of all 10 player-seasons, which can
 be summed and treated as a player’s 10-year career. That came out to
 22.6.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">similar_low_war</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/WAR_dollar_value_calculator.html">WAR_dollar_value_calculator</a></span><span class="op">(</span>war <span class="op">=</span> <span class="fl">0.1</span>, seasons <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Estimated Annual Value: $700,000</span></span>
 <span><span class="va">similar_high_war</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/WAR_dollar_value_calculator.html">WAR_dollar_value_calculator</a></span><span class="op">(</span>war <span class="op">=</span> <span class="fl">4.2</span>, seasons <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
@@ -191,8 +189,8 @@ production.</p>
 about his projected performance in 2027. We can use his stats to predict
 his average, slugging, and wOBA for 2027, with the model putting the
 most weight to the corresponding xStat.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">bateman_avg</span> <span class="op">&lt;-</span><span class="fu"><a href="../reference/predict_avg.html">predict_avg</a></span><span class="op">(</span></span>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">bateman_avg</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/predict_avg.html">predict_avg</a></span><span class="op">(</span></span>
 <span> age <span class="op">=</span> <span class="fl">24</span>,</span>
 <span> xba <span class="op">=</span> <span class="fl">0.268</span>,</span>
 <span> xslg <span class="op">=</span> <span class="fl">0.338</span>,</span>
@@ -206,7 +204,7 @@ most weight to the corresponding xStat.</p>
 <span> hardhit_pct <span class="op">=</span> <span class="fl">19.8</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">bateman_slg</span> <span class="op">&lt;-</span><span class="fu"><a href="../reference/predict_slg.html">predict_slg</a></span><span class="op">(</span></span>
+<span><span class="va">bateman_slg</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/predict_slg.html">predict_slg</a></span><span class="op">(</span></span>
 <span> age <span class="op">=</span> <span class="fl">24</span>,</span>
 <span> xba <span class="op">=</span> <span class="fl">0.268</span>,</span>
 <span> xslg <span class="op">=</span> <span class="fl">0.338</span>,</span>
@@ -220,7 +218,7 @@ most weight to the corresponding xStat.</p>
 <span> hardhit_pct <span class="op">=</span> <span class="fl">19.8</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">bateman_woba</span> <span class="op">&lt;-</span><span class="fu"><a href="../reference/predict_woba.html">predict_woba</a></span><span class="op">(</span></span>
+<span><span class="va">bateman_woba</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/predict_woba.html">predict_woba</a></span><span class="op">(</span></span>
 <span> age <span class="op">=</span> <span class="fl">24</span>,</span>
 <span> xba <span class="op">=</span> <span class="fl">0.268</span>,</span>
 <span> xslg <span class="op">=</span> <span class="fl">0.338</span>,</span>
@@ -234,7 +232,7 @@ most weight to the corresponding xStat.</p>
 <span> hardhit_pct <span class="op">=</span> <span class="fl">19.8</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">bateman_stats</span> <span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span><span class="va">bateman_stats</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  AVG <span class="op">=</span> <span class="va">bateman_avg</span>,</span>
 <span>  SLG <span class="op">=</span> <span class="va">bateman_slg</span>,</span>
 <span>  wOBA <span class="op">=</span> <span class="va">bateman_woba</span></span>
