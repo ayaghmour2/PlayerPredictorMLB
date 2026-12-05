@@ -151,8 +151,15 @@ similar_batters <- function(
     xslg,
     xwoba,
     n = 5,
-    data = Batting
+    data = NULL
 ) {
+
+  if (is.null(data)) {
+    data <- get(
+      "Batting",
+      envir = asNamespace("PlayerPredictorMLB")
+    )
+  }
 
   if (!is.numeric(n) || length(n) != 1L || n < 1) {
     stop("`n` must be a positive number.", call. = FALSE)
@@ -288,6 +295,7 @@ similar_batters <- function(
 #' @return A data frame containing the most similar pitcher seasons.
 #'
 #' @examples
+#'
 #' ## Traditional Starter Example
 #' starter_results <- similar_pitchers(
 #'   lob_pct = 81,
@@ -342,8 +350,15 @@ similar_pitchers <- function(
     is_starter,
     is_reliever,
     n = 5,
-    data = Pitching
+    data = NULL
 ) {
+
+  if (is.null(data)) {
+    data <- get(
+      "Pitching",
+      envir = asNamespace("PlayerPredictorMLB")
+    )
+  }
 
   if (!is.numeric(n) || length(n) != 1L || n < 1) {
     stop("`n` must be a positive number.", call. = FALSE)

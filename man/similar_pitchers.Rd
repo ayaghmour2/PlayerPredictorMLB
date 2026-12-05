@@ -15,7 +15,7 @@ similar_pitchers(
   is_starter,
   is_reliever,
   n = 5,
-  data = Pitching
+  data = NULL
 )
 }
 \arguments{
@@ -53,6 +53,7 @@ to relief outings, numerical gap in starts and games pitched, and subject
 matter knowledge.
 }
 \examples{
+
 ## Traditional Starter Example
 starter_results <- similar_pitchers(
   lob_pct = 81,

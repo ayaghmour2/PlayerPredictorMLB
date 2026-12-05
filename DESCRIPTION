@@ -20,6 +20,7 @@ LazyData: true
 Suggests: 
     knitr,
     rmarkdown,
+    tibble,
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
 URL: https://ayaghmour2.github.io/PlayerPredictorMLB/
